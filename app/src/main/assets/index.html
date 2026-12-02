@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MultiAI - Asistentes de Inteligencia Artificial</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap"
+    />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/index.css">
+  </head>
+
+  <body>
+    <div class="app-container">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-content">
+          <button
+ class="logo-button"
+            onclick="goToStart()"
+            title="Ir a la página de inicio"
+          >
+            <div class="logo">
+              <span class="material-icons logo-icon">smart_toy</span>
+              MultiAI
+            </div>
+          </button>
+          <div class="header-subtitle-container">
+            <div class="subtitle text-highlight" data-i18n-key="headerSubtitle">
+              Tu centro de asistentes de inteligencia artificial
+            </div>
+          </div>
+          <div class="header-actions">
+            <div
+              id="lang-switcher"
+
+ class="header-language-switcher">
+              <button
+ class="icon-button header-language-button"
+
+                onclick="setLanguage('es')"
+              >
+                ES
+              </button>
+              <span
+ class="header-language-divider">/</span
+              >
+              <button
+ class="icon-button header-language-button"
+
+                onclick="setLanguage('en')"
+              >
+                EN
+              </button>
+            </div>
+            <button
+              id="updates-btn"
+ class="icon-button"
+              onclick="goToUpdates()"
+              title="Verificar Actualizaciones"
+              data-i18n-key="updatesTooltip"
+            >
+              <span class="material-icons">system_update</span>
+            </button>
+            <button
+ class="icon-button"
+              onclick="goToShortcuts()"
+              title="Ver Atajos de Teclado"
+              data-i18n-key="shortcutsTooltip"
+            >
+              <span class="material-icons">keyboard</span>
+            </button>
+            <button
+ class="icon-button"
+              onclick="goToSettings()"
+              title="Configuración"
+              data-i18n-key="settingsTooltip"
+            >
+              <span class="material-icons">settings</span>
+            </button>
+            <button
+ class="icon-button"
+              onclick="closeApp()"
+              title="Cerrar Aplicación"
+              data-i18n-key="closeTooltip"
+            >
+              <span class="material-icons">close</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <section class="welcome-section">
+          <h1 class="welcome-title text-highlight" data-i18n-key="welcomeTitle">
+            Bienvenido a MultiAI
+          </h1>
+          <br />
+          <p
+ class="welcome-subtitle text-highlight"
+            data-i18n-key="welcomeSubtitle"
+          >
+            Accede a los mejores asistentes de IA desde una sola aplicación. Haz
+            clic en cualquier tarjeta o usa el menú superior para comenzar.
+          </p>
+        </section>
+
+        <!-- AI Assistants Grid -->
+        <section class="ai-grid">
+          <!-- CardinalAI -->
+          <!--
+          <div
+ class="ai-card blocked"
+            onclick="openAssistant('cardinal', this)"
+          >
+          -->
+
+          <div class="ai-card blocked" onclick="openAssistant('cardinal', this)">
+            <div class="blocked-badge">
+              <span class="material-icons blocked-badge-icon">lock</span>
+              <span data-i18n-key="blockedBadge">BLOQUEADO</span>
+            </div>
+            <div class="card-header">
+              <div class="card-icon img-icon">
+                <img
+                  src="../assets/images/cardinalai.png"
+                  alt="CardinalAI"
+ class="card-icon-img"
+                  onerror="this.classList.add('is-hidden'); this.nextElementSibling.classList.add('is-visible');"
+                />
+                <div class="card-icon-fallback">C</div>
+              </div>
+              <h3 class="card-title">CardinalAI</h3>
+            </div>
+            <p
+ class="card-description text-highlight"
+              data-i18n-key="cardinalDesc"
+            >
+              Asistente de IA especializado en conversaciones naturales y
+              resolución de problemas complejos.
+            </p>
+            <span class="material-icons card-arrow">arrow_forward</span>
+          </div>
+
+          <!-- ChatGPT -->
+          <div class="ai-card" onclick="openAssistant('chatgpt', this)">
+            <div class="card-header">
+              <div class="card-icon img-icon">
+                <img
+                  src="../assets/images/chatgpt.png"
+                  alt="ChatGPT"
+ class="card-icon-img"
+                  onerror="this.classList.add('is-hidden'); this.nextElementSibling.classList.add('is-visible');"
+                />
+                <div class="card-icon-fallback">G</div>
+              </div>
+              <h3 class="card-title">ChatGPT</h3>
+            </div>
+            <p
+ class="card-description text-highlight"
+              data-i18n-key="chatgptDesc"
+            >
+              El asistente de IA más popular de OpenAI, perfecto para
+              conversaciones y tareas creativas.
+            </p>
+            <span class="material-icons card-arrow">arrow_forward</span>
+          </div>
+
+          <!-- Claude -->
+          <div class="ai-card" onclick="openAssistant('claude', this)">
+            <div class="card-header">
+              <div class="card-icon img-icon">
+                <img
+                  src="../assets/images/claude.png"
+                  alt="Claude"
+ class="card-icon-img"
+                  onerror="this.classList.add('is-hidden'); this.nextElementSibling.classList.add('is-visible');"
+                />
+                <div class="card-icon-fallback">A</div>
+              </div>
+              <h3 class="card-title">Claude</h3>
+            </div>
+            <p
+ class="card-description text-highlight"
+              data-i18n-key="claudeDesc"
+            >
+              Asistente de Anthropic enfocado en conversaciones seguras y
+              éticas.
+            </p>
+            <span class="material-icons card-arrow">arrow_forward</span>
+          </div>
+
+          <!-- Copilot -->
+          <div class="ai-card" onclick="openAssistant('copilot', this)">
+            <div class="card-header">
+              <div class="card-icon img-icon">
+                <img
+                  src="../assets/images/copilot.png"
+                  alt="Copilot"
+ class="card-icon-img"
+                  onerror="this.classList.add('is-hidden'); this.nextElementSibling.classList.add('is-visible');"
+                />
+                <div class="card-icon-fallback">M</div>
+              </div>
+              <h3 class="card-title">Copilot</h3>
+            </div>
+            <p
+ class="card-description text-highlight"
+              data-i18n-key="copilotDesc"
+            >
+              Asistente de Microsoft integrado con Bing, ideal para búsquedas y
+              productividad.
+            </p>
+            <span class="material-icons card-arrow">arrow_forward</span>
+          </div>
+
+          <!-- Deepseek -->
+          <div class="ai-card" onclick="openAssistant('deepseek', this)">
+            <div class="card-header">
+              <div class="card-icon img-icon">
+                <img
+                  src="../assets/images/deepseek.png"
+                  alt="Deepseek"
+ class="card-icon-img"
+                  onerror="this.classList.add('is-hidden'); this.nextElementSibling.classList.add('is-visible');"
+                />
+                <div class="card-icon-fallback">D</div>
+              </div>
+              <h3 class="card-title">Deepseek</h3>
+            </div>
+            <p
+ class="card-description text-highlight"
+              data-i18n-key="deepseekDesc"
+            >
+              Modelo de IA avanzado con capacidades de razonamiento y resolución
+              de problemas.
+            </p>
+            <span class="material-icons card-arrow">arrow_forward</span>
+          </div>
+
+          <!-- Gemini -->
+          <div class="ai-card" onclick="openAssistant('gemini', this)">
+            <div class="card-header">
+              <div class="card-icon img-icon">
+                <img
+                  src="../assets/images/gemini.png"
+                  alt="Gemini"
+ class="card-icon-img"
+                  onerror="this.classList.add('is-hidden'); this.nextElementSibling.classList.add('is-visible');"
+                />
+                <div class="card-icon-fallback">G</div>
+              </div>
+              <h3 class="card-title">Gemini</h3>
+            </div>
+            <p
+ class="card-description text-highlight"
+              data-i18n-key="geminiDesc"
+            >
+              Modelo multimodal de Google que entiende texto, imágenes y audio.
+            </p>
+            <span class="material-icons card-arrow">arrow_forward</span>
+          </div>
+
+          <!-- Grok -->
+          <div class="ai-card" onclick="openAssistant('grok', this)">
+            <div class="card-header">
+              <div class="card-icon img-icon">
+                <img
+                  src="../assets/images/grok.png"
+                  alt="Grok"
+ class="card-icon-img"
+                  onerror="this.classList.add('is-hidden'); this.nextElementSibling.classList.add('is-visible');"
+                />
+                <div class="card-icon-fallback">X</div>
+              </div>
+              <h3 class="card-title">Grok</h3>
+            </div>
+            <p class="card-description text-highlight" data-i18n-key="grokDesc">
+              IA de xAI con acceso a información en tiempo real y un toque de
+              humor.
+            </p>
+            <span class="material-icons card-arrow">arrow_forward</span>
+          </div>
+
+          <!-- Kimi -->
+          <div class="ai-card" onclick="openAssistant('kimi', this)">
+            <div class="card-header">
+              <div class="card-icon img-icon">
+                <img
+                  src="../assets/images/kimi.png"
+                  alt="Kimi"
+ class="card-icon-img"
+                  onerror="this.classList.add('is-hidden'); this.nextElementSibling.classList.add('is-visible');"
+                />
+                <div class="card-icon-fallback">K</div>
+              </div>
+              <h3 class="card-title">Kimi</h3>
+            </div>
+            <p class="card-description text-highlight" data-i18n-key="kimiDesc">
+              Asistente de IA de Moonshot AI para conversar y resolver tareas.
+            </p>
+            <span class="material-icons card-arrow">arrow_forward</span>
+          </div>
+
+          <!-- Mistral AI -->
+          <div class="ai-card" onclick="openAssistant('mistral', this)">
+            <div class="card-header">
+              <div class="card-icon img-icon">
+                <img
+                  src="../assets/images/mistral.png"
+                  alt="Mistral AI"
+ class="card-icon-img"
+                  onerror="this.classList.add('is-hidden'); this.nextElementSibling.classList.add('is-visible');"
+                />
+                <div class="card-icon-fallback">M</div>
+              </div>
+              <h3 class="card-title">Mistral AI</h3>
+            </div>
+            <p
+ class="card-description text-highlight"
+              data-i18n-key="mistralDesc"
+            >
+              Modelos de IA de código abierto eficientes y de alto rendimiento.
+            </p>
+            <span class="material-icons card-arrow">arrow_forward</span>
+          </div>
+
+          <!-- NotebookLM -->
+          <div class="ai-card" onclick="openAssistant('notebooklm', this)">
+            <div class="card-header">
+              <div class="card-icon img-icon">
+                <img
+                  src="../assets/images/notebooklm.png"
+                  alt="NotebookLM"
+ class="card-icon-img"
+                  onerror="this.classList.add('is-hidden'); this.nextElementSibling.classList.add('is-visible');"
+                />
+                <div class="card-icon-fallback">N</div>
+              </div>
+              <h3 class="card-title">NotebookLM</h3>
+            </div>
+            <p
+ class="card-description text-highlight"
+              data-i18n-key="notebooklmDesc"
+            >
+              Asistente de investigación y toma de notas de Google impulsado por
+              IA.
+            </p>
+            <span class="material-icons card-arrow">arrow_forward</span>
+          </div>
+
+          <!-- Perplexity AI -->
+          <div class="ai-card" onclick="openAssistant('perplexity', this)">
+            <div class="card-header">
+              <div class="card-icon img-icon">
+                <img
+                  src="../assets/images/perplexity.png"
+                  alt="Perplexity AI"
+ class="card-icon-img"
+                  onerror="this.classList.add('is-hidden'); this.nextElementSibling.classList.add('is-visible');"
+                />
+                <div class="card-icon-fallback">P</div>
+              </div>
+              <h3 class="card-title">Perplexity AI</h3>
+            </div>
+            <p
+ class="card-description text-highlight"
+              data-i18n-key="perplexityDesc"
+            >
+              Motor de búsqueda conversacional que proporciona respuestas con
+              fuentes citadas.
+            </p>
+            <span class="material-icons card-arrow">arrow_forward</span>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="footer-content">
+          <p class="text-highlight" id="version-text">
+            MultiAI v1.1.8 - By StormGamesStudios
+          </p>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Custom Alert Modal -->
+    <div id="customAlert" class="modal-overlay">
+      <div class="modal-content">
+        <span
+ class="material-icons custom-alert-icon"
+
+          >lock_person</span
+        >
+        <h2
+          id="modalTitle"
+
+          data-i18n-key="modalBlockedTitle"
+ class="custom-alert-title">
+          Acceso Restringido
+        </h2>
+        <p
+          id="modalMessage"
+
+          data-i18n-key="modalBlockedMsg"
+ class="custom-alert-message">
+          Este asistente no está disponible en tu versión actual o se encuentra
+          en mantenimiento.
+        </p>
+        <button
+ class="icon-button custom-alert-button"
+          onclick="closeCustomAlert()"
+
+          data-i18n-key="modalBlockedBtn"
+        >
+          ENTENDIDO
+        </button>
+      </div>
+    </div>
+
+    <!-- Efectos de partículas -->
+    <div class="particles" id="particles"></div>
+
+    <script>
+      const translations = {
+        es: {
+          pageTitle: "MultiAI - Asistentes de Inteligencia Artificial",
+          headerSubtitle: "Tu centro de asistentes de inteligencia artificial",
+          shortcutsTooltip: "Ver Atajos de Teclado",
+          settingsTooltip: "Configuración",
+          closeTooltip: "Cerrar Aplicación",
+          welcomeTitle: "Bienvenido a MultiAI",
+          welcomeSubtitle:
+            "Accede a los mejores asistentes de IA desde una sola aplicación. Haz clic en cualquier tarjeta o usa el menú superior para comenzar.",
+          cardinalDesc:
+            "Asistente de IA especializado en conversaciones naturales y resolución de problemas complejos.",
+          chatgptDesc:
+            "El asistente de IA más popular de OpenAI, perfecto para conversaciones y tareas creativas.",
+          copilotDesc:
+            "Asistente de Microsoft integrado con Bing, ideal para búsquedas y productividad.",
+          deepseekDesc:
+            "Modelo de IA avanzado con capacidades de razonamiento y resolución de problemas.",
+          perplexityDesc:
+            "Motor de búsqueda conversacional que proporciona respuestas con fuentes citadas.",
+          claudeDesc:
+            "Asistente de Anthropic enfocado en conversaciones seguras y éticas.",
+          geminiDesc:
+            "Modelo multimodal de Google que entiende texto, imágenes y audio.",
+          grokDesc:
+            "IA de xAI con acceso a información en tiempo real y un toque de humor.",
+          mistralDesc:
+            "Modelos de IA de código abierto eficientes y de alto rendimiento.",
+          notebooklmDesc:
+            "Asistente de investigación y toma de notas de Google impulsado por IA.",
+          kimiDesc:
+            "Asistente de IA de Moonshot AI para conversar y resolver tareas.",
+          loading: "Cargando...",
+          redirecting: "Redirigiendo a",
+          clickToOpen: "Haz clic para abrir",
+          blockedBadge: "BLOQUEADO",
+          modalBlockedTitle: "Acceso Restringido",
+          modalBlockedMsg:
+            "Este asistente no está disponible en este momento o se encuentra en mantenimiento.",
+          modalBlockedBtn: "ENTENDIDO",
+        },
+        en: {
+          pageTitle: "MultiAI - Artificial Intelligence Assistants",
+          headerSubtitle: "Your hub for artificial intelligence assistants",
+          shortcutsTooltip: "View Keyboard Shortcuts",
+          settingsTooltip: "Settings",
+          closeTooltip: "Close Application",
+          welcomeTitle: "Welcome to MultiAI",
+          welcomeSubtitle:
+            "Access the best AI assistants from a single application. Click on any card or use the top menu to get started.",
+          cardinalDesc:
+            "AI assistant specialized in natural conversations and complex problem-solving.",
+          chatgptDesc:
+            "The most popular AI assistant from OpenAI, perfect for creative conversations and tasks.",
+          copilotDesc:
+            "Microsoft's assistant integrated with Bing, ideal for search and productivity.",
+          deepseekDesc:
+            "Advanced AI model with reasoning and problem-solving capabilities.",
+          perplexityDesc:
+            "Conversational search engine that provides answers with cited sources.",
+          claudeDesc:
+            "Anthropic's assistant focused on safe and ethical conversations.",
+          geminiDesc:
+            "Google's multimodal model that understands text, images, and audio.",
+          grokDesc:
+            "xAI's AI with real-time information access and a touch of humor.",
+          mistralDesc: "Efficient and high-performance open-source AI models.",
+          notebooklmDesc:
+            "Google's AI-powered research and note-taking assistant.",
+          kimiDesc: "Moonshot AI assistant for conversations and task solving.",
+          loading: "Loading...",
+          redirecting: "Redirecting to",
+          clickToOpen: "Click to open",
+          blockedBadge: "LOCKED",
+          modalBlockedTitle: "Access Restricted",
+          modalBlockedMsg:
+            "This assistant is not available at this time or is under maintenance.",
+          modalBlockedBtn: "UNDERSTOOD",
+        },
+      };
+
+      // Mapeo de asistentes a URLs
+      const assistants = {
+        cardinal: "https://cardinal-ai-web.vercel.app/",
+        chatgpt: "https://chatgpt.com/",
+        copilot: "https://copilot.microsoft.com/",
+        deepseek: "https://chat.deepseek.com",
+        perplexity: "https://www.perplexity.ai/",
+        claude: "https://claude.ai/",
+        gemini: "https://gemini.google.com/",
+        grok: "https://grok.com/",
+        mistral: "https://chat.mistral.ai/",
+        notebooklm: "https://notebooklm.google.com/",
+        kimi: "https://www.kimi.ai/",
+      };
+
+      async function openAssistant(assistantKey, element) {
+        // Verificar si la tarjeta está bloqueada
+        if (element && element.classList.contains("blocked")) {
+          showCustomAlert();
+          return;
+        }
+
+        const url = assistants[assistantKey];
+        if (!url) return;
+
+        try {
+          const card =
+            element || document.querySelector(`[onclick*="${assistantKey}"]`);
+          if (
+            card.classList.contains("is-loading") ||
+            card.classList.contains("is-transitioning")
+          ) {
+            return;
+          }
+
+          const assistantName =
+            card.querySelector(".card-title")?.textContent.trim() ||
+            assistantKey;
+          const prefersReducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)",
+          ).matches;
+
+          if (!prefersReducedMotion) {
+            card.classList.add("is-transitioning");
+            await new Promise((resolve) => setTimeout(resolve, 200));
+            card.classList.remove("is-transitioning");
+          }
+
+          card.classList.add("is-loading");
+          card.innerHTML = `
+                    <div class="card-header">
+                        <div class="spinner-small"></div>
+                        <h3 class="card-title">${translations[currentLanguage].loading}</h3>
+                    </div>
+                    <p class="card-description">
+                        ${translations[currentLanguage].redirecting} ${assistantName}...
+                    </p>
+                    <span class="material-icons card-arrow card-arrow-loading">hourglass_empty</span>
+                `;
+
+          if (!prefersReducedMotion) {
+            await new Promise((resolve) => setTimeout(resolve, 220));
+          }
+
+          if (window.electronAPI) {
+            await window.electronAPI.navigateToUrl(url);
+          } else {
+            window.location.href = url;
+          }
+        } catch (error) {
+          console.error("Error al abrir asistente:", error);
+          // En caso de error, intentar navegación directa
+          if (url) {
+            window.location.href = url;
+          }
+        }
+      }
+
+      function showCustomAlert() {
+        document.getElementById("customAlert").style.display = "flex";
+      }
+
+      function closeCustomAlert() {
+        document.getElementById("customAlert").style.display = "none";
+      }
+
+      function goToUpdates() {
+        window.location.href = "updates.html";
+      }
+
+      function goToShortcuts() {
+        window.location.href = "shortcuts.html";
+      }
+
+      function goToSettings() {
+        window.location.href = "settings.html";
+      }
+
+      function goToStart() {
+        window.location.href = "index.html";
+      }
+
+      async function closeApp() {
+        try {
+          if (window.electronAPI) {
+            await window.electronAPI.windowControl("close");
+          } else {
+            // Fallback si no está en Electron
+            window.close();
+          }
+        } catch (error) {
+          console.error("Error al cerrar la aplicación:", error);
+          window.close();
+        }
+      }
+
+      // Función para precargar imágenes
+      function preloadImages() {
+        const imageUrls = [
+          "../assets/images/cardinalai.png",
+          "../assets/images/chatgpt.png",
+          "../assets/images/copilot.png",
+          "../assets/images/deepseek.png",
+          "../assets/images/perplexity.png",
+          "../assets/images/claude.png",
+          "../assets/images/gemini.png",
+          "../assets/images/grok.png",
+          "../assets/images/mistral.png",
+          "../assets/images/notebooklm.png",
+          "../assets/images/kimi.png",
+        ];
+
+        imageUrls.forEach((url) => {
+          const img = new Image();
+          img.src = url;
+        });
+      }
+
+      // Función para manejar errores de imagen de forma más elegante
+      function setupImageErrorHandling() {
+        const images = document.querySelectorAll(".card-icon-img");
+        images.forEach((img) => {
+          img.addEventListener("error", function () {
+            this.classList.add("is-hidden");
+            const fallback = this.nextElementSibling;
+            if (fallback && fallback.classList.contains("card-icon-fallback")) {
+              fallback.classList.add("is-visible");
+            }
+          });
+
+          img.addEventListener("load", function () {
+            // Imagen cargada correctamente
+            this.style.opacity = "1";
+          });
+        });
+      }
+
+      // Crear partículas decorativas
+      function createParticles() {
+        const particlesContainer = document.getElementById("particles");
+        const particleCount = 15;
+
+        for (let i = 0; i < particleCount; i++) {
+          const particle = document.createElement("div");
+          particle.className = "particle";
+
+          // Tamaño aleatorio entre 2px y 6px
+          const size = Math.random() * 4 + 2;
+          particle.style.width = `${size}px`;
+          particle.style.height = `${size}px`;
+
+          // Posición aleatoria
+          particle.style.left = `${Math.random() * 100}%`;
+          particle.style.top = `${Math.random() * 100}%`;
+
+          // Opacidad aleatoria
+          particle.style.opacity = Math.random() * 0.3 + 0.1;
+
+          // Retraso de animación aleatorio
+          particle.style.animationDelay = `${Math.random() * 6}s`;
+
+          particlesContainer.appendChild(particle);
+        }
+      }
+
+      // Accesibilidad y navegación por teclado para las tarjetas
+      function setupCardInteractions() {
+        const cards = document.querySelectorAll(".ai-card");
+
+        cards.forEach((card) => {
+          card.setAttribute("tabindex", "0");
+          card.setAttribute("role", "button");
+
+          card.addEventListener("keydown", function (event) {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              this.click();
+            }
+          });
+        });
+      }
+
+      let currentLanguage = "es";
+
+      function setLanguage(lang) {
+        if (!translations[lang]) return;
+
+        currentLanguage = lang;
+        localStorage.setItem("multiAILang", lang);
+        if (window.electronAPI) {
+          window.electronAPI
+            .saveAppLanguage(lang)
+            .catch((error) =>
+              console.error("Error al guardar el idioma:", error),
+            );
+        }
+        document.documentElement.lang = lang;
+
+        document.title = translations[lang].pageTitle;
+
+        document.querySelectorAll("[data-i18n-key]").forEach((element) => {
+          const key = element.getAttribute("data-i18n-key");
+          if (translations[lang][key]) {
+            if (element.hasAttribute("title")) {
+              element.setAttribute("title", translations[lang][key]);
+            } else {
+              element.innerHTML = translations[lang][key];
+            }
+          }
+        });
+
+        // Update dynamic tooltips
+        const cards = document.querySelectorAll(".ai-card");
+        cards.forEach((card) => {
+          const cardTitle = card.querySelector(".card-title").textContent;
+          card.title = `${translations[lang].clickToOpen} ${cardTitle}`;
+        });
+
+        // Highlight active language button
+        document
+          .querySelector("#lang-switcher button[onclick=\"setLanguage('es')\"]")
+          .classList.toggle("active", lang === "es");
+        document
+          .querySelector("#lang-switcher button[onclick=\"setLanguage('en')\"]")
+          .classList.toggle("active", lang === "en");
+      }
+
+      async function loadVersion() {
+        try {
+          const version = window.electronAPI
+            ? await window.electronAPI.getAppVersion()
+            : "1.2.11";
+
+          const versionElement = document.getElementById("version-text");
+          if (versionElement) {
+            versionElement.textContent = `MultiAI v${version} - By StormGamesStudios`;
+          }
+        } catch (error) {
+          console.error("Error al cargar la versión:", error);
+        }
+      }
+
+      // Inicializar cuando el DOM esté listo
+      document.addEventListener("DOMContentLoaded", async function () {
+        preloadImages();
+        setupImageErrorHandling();
+        createParticles();
+        setupCardInteractions();
+        loadVersion();
+
+        // Set initial language
+        let savedLang = localStorage.getItem("multiAILang");
+        if (window.electronAPI) {
+          try {
+            const configuredLang = await window.electronAPI.getAppLanguage();
+            if (configuredLang) savedLang = configuredLang;
+          } catch (error) {
+            console.error("Error al cargar el idioma:", error);
+          }
+        }
+        const browserLang = navigator.language.split("-")[0];
+        setLanguage(
+          savedLang || (translations[browserLang] ? browserLang : "es"),
+        );
+
+        // Ocultar botón de actualizaciones si es una app de la Windows Store
+        if (window.electronAPI && window.electronAPI.isWindowsStore) {
+          const updatesBtn = document.getElementById("updates-btn");
+          if (updatesBtn) updatesBtn.style.display = "none";
+        }
+      });
+
+      // Escuchar el evento de alerta de bloqueo desde el proceso principal
+      if (window.electronAPI) {
+        window.electronAPI.onShowBlockedAlert(() => {
+          showCustomAlert();
+        });
+      }
+    </script>
+  </body>
+</html>
