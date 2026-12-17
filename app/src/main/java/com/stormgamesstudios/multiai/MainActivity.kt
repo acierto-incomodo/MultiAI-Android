@@ -1,61 +1,51 @@
 package com.stormgamesstudios.multiai
 
 import android.os.Bundle
-import android.webkit.WebChromeClient
-import android.webkit.WebView
-import android.webkit.WebViewClient
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.activity.OnBackPressedCallback
-import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.WindowCompat
-import androidx.core.view.WindowInsetsControllerCompat
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
+import com.stormgamesstudios.multiai.ui.screens.HomeScreen
+import com.stormgamesstudios.multiai.ui.theme.*
 
-class MainActivity : AppCompatActivity() {
+private val MultiAIColorScheme = darkColorScheme(
+    primary = Color(0xFFFFD54F),
+    onPrimary = Color(0xFF000000),
+    primaryContainer = Color(0xFF332900),
+    secondary = Color(0xFFCCC2DC),
+    background = Color(0xFF121212),
+    surface = Color(0xFF1C1C1E),
+    surfaceVariant = Color(0xFF2C2C2E),
+    onBackground = Color(0xFFE6E1E5),
+    onSurface = Color(0xFFE6E1E5),
+    onSurfaceVariant = Color(0xFFCAC4D0),
+    error = Color(0xFFFFB4AB)
+)
 
-    private lateinit var webView: WebView
+class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
         enableEdgeToEdge()
 
-
-        // Configurar Status Bar
-        WindowCompat.setDecorFitsSystemWindows(window, false)
-
-        WindowInsetsControllerCompat(window, window.decorView).apply {
-            isAppearanceLightStatusBars = false
-        }
-
-
-        setContentView(R.layout.activity_main)
-
-        webView = findViewById(R.id.webView)
-
-        webView.settings.apply {
-            javaScriptEnabled = true
-            domStorageEnabled = true
-            allowFileAccess = true
-            allowContentAccess = true
-        }
-
-        webView.webViewClient = WebViewClient()
-        webView.webChromeClient = WebChromeClient()
-
-        webView.loadUrl("file:///android_asset/index.html")
-
-        // Gestión del botón Atrás
-        onBackPressedDispatcher.addCallback(
-            this,
-            object : OnBackPressedCallback(true) {
-                override fun handleOnBackPressed() {
-                    if (webView.canGoBack()) {
-                        webView.goBack()
-                    } else {
-                        isEnabled = false
-                        onBackPressedDispatcher.onBackPressed()
-                    }
-                }
+        setContent {
+            MultiAITheme {
+                HomeScreen()
             }
-        )
+        }
     }
+}
+
+@Composable
+fun MultiAITheme(
+    content: @Composable () -> Unit
+) {
+    MaterialTheme(
+        colorScheme = MultiAIColorScheme,
+        content = content
+    )
 }
